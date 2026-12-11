@@ -3,6 +3,10 @@ layout: default
 kind: reading-note
 title: "《享乐与虚无》阅读笔记：从社会批判到个人行动"
 date: 2026-12-11
+book: "享乐与虚无"
+author: "齐泽克"
+headline: "从社会批判到个人行动"
+summary: "从自由、隐私与 AI 带来的压力出发，追问看清处境之后，我们还能怎样行动。"
 ---
 
 # 《享乐与虚无》阅读笔记：从社会批判到个人行动

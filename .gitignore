@@ -1,0 +1,11 @@
+# Jekyll build and cache files
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+
+# Local dependencies and preview files
+/.bundle/
+/vendor/bundle/
+/.local-preview/
+/.local-tests/

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.title == '读书笔记' %} · 读书笔记{% endunless %}</title>
+  <link rel="stylesheet" href="{{ '/assets/archive.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="{{ '/' | relative_url }}">读书笔记</a>
+    {% if page.kind == 'reading-note' %}
+    <a class="quiet-link" href="{{ '/' | relative_url }}">← 返回目录</a>
+    {% endif %}
+  </header>
+  <main id="main-content" class="frame">
+    {% if page.kind == 'reading-note' %}
+      {% include reading-note.html %}
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </main>
+</body>
+</html>

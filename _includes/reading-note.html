@@ -1,0 +1,21 @@
+<article class="note" aria-labelledby="note-title">
+  <header class="note-header">
+    {% if page.author or page.book %}
+    <p class="book-meta">{% if page.author %}{{ page.author | escape }}{% endif %}{% if page.author and page.book %} · {% endif %}{% if page.book %}《{{ page.book | escape }}》{% endif %}</p>
+    {% endif %}
+    <h1 id="note-title">{{ page.headline | default: page.title | escape }}</h1>
+    {% if page.date %}
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y年%m月%d日' }}</time>
+    {% endif %}
+  </header>
+  <aside class="note-sidebar">
+    <details id="note-toc" class="note-toc" hidden>
+      <summary>本文目录</summary>
+      <nav aria-label="本文目录"><ol></ol></nav>
+    </details>
+  </aside>
+  <div class="note-body" id="note-body">
+    {{ content }}
+  </div>
+</article>
+<script src="{{ '/assets/toc.js' | relative_url }}" defer></script>
