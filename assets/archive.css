@@ -49,7 +49,40 @@ h1, h2, h3 { font-family: var(--serif); }
 time { color: var(--muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
 .archive-entry time { display: block; margin-top: 1.05rem; }
 .empty { padding-block: 1rem; color: var(--muted); }
-.add-note { max-width: 43rem; margin-top: 2rem; color: var(--muted); line-height: 1.7; }
+.book-filter { position: relative; width: fit-content; max-width: 100%; margin-top: 1rem; font-size: .875rem; }
+.book-filter > summary {
+  min-width: 8rem;
+  max-width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  padding: .35rem .6rem;
+  list-style: none;
+}
+.book-filter > summary::-webkit-details-marker { display: none; }
+.book-filter > summary::after { content: " ▾"; }
+.book-menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + .25rem);
+  width: min(20rem, calc(100vw - 3rem));
+  padding: .5rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--paper);
+}
+.book-menu input, .book-options button {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  padding: .35rem .5rem;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+}
+.book-options { max-height: 13rem; overflow-y: auto; padding: .25rem; }
+.book-options button { border-color: transparent; text-align: start; cursor: pointer; }
+.book-options button:is(:hover, [aria-pressed="true"]) { background: var(--shade); }
+.book-empty { margin: .25rem .5rem; color: var(--muted); }
 summary { width: fit-content; cursor: pointer; color: var(--accent); font-weight: 600; }
 pre { overflow: auto; padding: 1rem; background: var(--shade); }
 .note { padding-top: clamp(2.5rem, 6.5vw, 5rem); }
@@ -95,3 +128,6 @@ pre { overflow: auto; padding: 1rem; background: var(--shade); }
   .note-sidebar { grid-column: 2; grid-row: 2; }
   .note-toc { position: sticky; top: 2rem; border-block: 0; border-inline-start: 1px solid var(--rule); padding: 0 0 0 1rem; }
 }
+
+.note-diagram { margin: 1.5em 0; overflow-x: auto; text-align: center; }
+.note-diagram svg { display: block; margin-inline: auto; }
